@@ -6,7 +6,7 @@
         }
     ],
     "info": {
-        "version": "v2026.7.29",
+        "version": "v2026.11.23",
         "title": "Entitlements API"
     },
     "components": {
@@ -22,6 +22,7 @@
     "paths": {
         "/": {
             "get": {
+                "description": "List all entitlements and their status for your account",
                 "security": [
                     {
                         "bearerAuth": []
@@ -41,11 +42,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -116,11 +117,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -168,11 +169,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -220,11 +221,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -272,11 +273,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -316,6 +317,7 @@
         },
         "/{name}": {
             "post": {
+                "description": "Apply for an entitlement",
                 "security": [
                     {
                         "bearerAuth": []
@@ -347,11 +349,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -398,11 +400,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -450,11 +452,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -502,11 +504,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -554,11 +556,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -596,6 +598,7 @@
                 }
             },
             "get": {
+                "description": "View a specific entitlement's status",
                 "security": [
                     {
                         "bearerAuth": []
@@ -627,11 +630,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -695,11 +698,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -747,11 +750,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -799,11 +802,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -851,11 +854,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -893,6 +896,7 @@
                 }
             },
             "delete": {
+                "description": "Revoke an entitlement from your account",
                 "security": [
                     {
                         "bearerAuth": []
@@ -924,11 +928,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -971,11 +975,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1023,11 +1027,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1075,11 +1079,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1127,11 +1131,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",

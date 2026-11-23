@@ -20,7 +20,7 @@ Contiguity offers a free OTP API that simplifies phone number verification using
     To verify a user's phone number, you'll first need to send them an OTP.
 
     ```typescript
-    const res = await contiguity.otp.new({ 
+    const res = await contiguity.otp.send({ 
         to: "+1234567890", 
         language: "en", 
         name: "MyApp" 
@@ -64,7 +64,7 @@ Contiguity offers a free OTP API that simplifies phone number verification using
 
 ## Parameters
 
-### otp.new(params)
+### otp.send(params)
 
 <ParamField body="to" type="string" required>
   The recipient's phone number in E.164 format (e.g., "+1234567890").
@@ -90,7 +90,7 @@ Contiguity offers a free OTP API that simplifies phone number verification using
 ### otp.verify(params)
 
 <ParamField body="otp_id" type="string" required>
-  The unique OTP identifier returned from the `otp.new()` call.
+  The unique OTP identifier returned from the `otp.send()` call.
 </ParamField>
 
 <ParamField body="otp" type="string" required>
@@ -109,7 +109,7 @@ Contiguity offers a free OTP API that simplifies phone number verification using
 ### otp.resend(params)
 
 <ParamField body="otp_id" type="string" required>
-  The unique OTP identifier from the original `otp.new()` call.
+  The unique OTP identifier from the original `otp.send()` call.
 </ParamField>
 
 ### Response
@@ -148,6 +148,28 @@ Use the returned `otp_id` to check or cancel the session:
 const status = await contiguity.otp.reverse.verify(session.otp_id);
 await contiguity.otp.reverse.cancel(session.otp_id);
 ```
+
+### otp.reverse.initiate(params?)
+
+<ParamField body="number" type="string">
+  Optional expected sender phone number in E.164. Omit to discover the number from the inbound message.
+</ParamField>
+
+<ParamField body="to" type="string">
+  Optional destination number the user sends the code to. Required as a leased iMessage-capable number when `service` is `"imessage"`.
+</ParamField>
+
+<ParamField body="service" type="string" default="sms">
+  `"sms"` or `"imessage"`.
+</ParamField>
+
+<ParamField body="language" type="string" default="en">
+  Language code used for returned `ui.text` instructions.
+</ParamField>
+
+<ParamField body="success_url" type="string">
+  Optional webhook URL called after verification. Falls back to your configured webhook preferences.
+</ParamField>
 
 See the [Reverse OTP API reference](/api-reference/product/otp/reverse/initiate) for all parameters and response fields, or read more about [Reverse OTP with iMessage](/api-reference/product/imessage/verify).
 

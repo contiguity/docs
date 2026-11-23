@@ -44,7 +44,7 @@ const res = await contiguity.imessage.get("msg_...", { tracking: true });
 
 ## Cancel a queued send
 
-Works for SMS, iMessage, and WhatsApp. See [Conversations](/sdk/js/conversations).
+Works for SMS and iMessage. See [Conversations](/sdk/js/conversations).
 
 ```typescript
 await contiguity.conversations.cancel("imessage_abc");
@@ -66,10 +66,16 @@ const res = await contiguity.imessage.history({
 ```typescript
 await contiguity.imessage.react("add", {
   tapback: "love",
-  message_id: "msg_..."
+  message_id: "imsg_..."
 });
+
 // Or: to + from + message
-await contiguity.imessage.react("remove", { tapback: "thumbsup", to: "+1234567890", from: "+15555555555", message: "Hello" });
+await contiguity.imessage.react("remove", {
+  to: "+1234567890",
+  from: "+15555555555",
+  tapback: "like",
+  message: "Hello"
+});
 ```
 
 ## Mark as read
@@ -82,12 +88,14 @@ await contiguity.imessage.read({ to: "+1234567890", from: "+15555555555" });
 
 ```typescript
 const res = await contiguity.imessage.availability({ to: "+1234567890" });
+// Or pass a phone number or email directly:
+const res2 = await contiguity.imessage.availability("user@icloud.com");
 ```
 
 ### Parameters
 
 <ParamField body="to" type="string" required>
-  Recipient phone number in E.164 format.
+  Recipient E.164 phone number or iCloud email. Can also be passed directly as a string.
 </ParamField>
 
 ### Response
@@ -123,11 +131,11 @@ const res = await contiguity.imessage.typing({
 ### imessage.send(params)
 
 <ParamField body="to" type="string" required>
-  The recipient's phone number in E.164 format (e.g., "+1234567890").
+  The recipient's E.164 phone number or iCloud email (e.g., `"+1234567890"` or `"name@icloud.com"`).
 </ParamField>
 
-<ParamField body="message" type="string" required>
-  The message content to send via iMessage.
+<ParamField body="message" type="string">
+  The message content to send via iMessage. Required unless `attachments` are provided.
 </ParamField>
 
 <ParamField body="from" type="string">
@@ -149,7 +157,15 @@ const res = await contiguity.imessage.typing({
 </ParamField>
 
 <ParamField body="attachments" type="string[]">
-  Array of attachment URLs to include with the message. Supports images and other media.
+  Array of HTTPS attachment URLs to include with the message (max 10, 50MB cumulative).
+</ParamField>
+
+<ParamField body="effect" type="string">
+  Optional iMessage bubble or screen effect: `"slam"`, `"loud"`, `"gentle"`, `"invisible_ink"`, `"echo"`, `"spotlight"`, `"balloons"`, `"confetti"`, `"love"`, `"lasers"`, `"fireworks"`, `"celebration"`, or `"shooting_star"`.
+</ParamField>
+
+<ParamField body="markdown" type="boolean" default="true">
+  Render the message as markdown. Defaults to `true`.
 </ParamField>
 
 <ParamField body="fast_track" type="boolean">
@@ -179,10 +195,14 @@ const res = await contiguity.imessage.typing({
   Optional leased phone number to use as the sender.
 </ParamField>
 
-### imessage.get(id)
+### imessage.get(id, params?)
 
 <ParamField body="id" type="string" required>
   Message ID (same endpoint as text get; conversations).
+</ParamField>
+
+<ParamField body="tracking" type="boolean" default="false">
+  Optional. Include full hop-by-hop tracking events.
 </ParamField>
 
 ### imessage.history(params)
@@ -195,8 +215,12 @@ const res = await contiguity.imessage.typing({
   Sender E.164.
 </ParamField>
 
-<ParamField body="limit" type="number">
+<ParamField body="limit" type="number" default="20">
   Optional. Max messages to return.
+</ParamField>
+
+<ParamField body="tracking" type="boolean" default="false">
+  Optional. Include full hop-by-hop tracking events.
 </ParamField>
 
 ### imessage.react(action, params)
@@ -206,11 +230,27 @@ const res = await contiguity.imessage.typing({
 </ParamField>
 
 <ParamField body="tapback" type="string" required>
-  e.g. `"love"`, `"thumbsup"`, etc.
+  One of: `"love"`, `"like"`, `"dislike"`, `"laugh"`, `"emphasize"`, `"question"`.
 </ParamField>
 
 <ParamField body="message_id" type="string">
-  Message ID, or use `to` + `from` + `message`.
+  ID of the iMessage to react to (e.g. `"imsg_..."` or `"evt_..."`). Contiguity auto-fills `to`, `from`, and `message`.
+</ParamField>
+
+<ParamField body="to" type="string">
+  Recipient E.164 phone number or iCloud email. Required when not using `message_id`.
+</ParamField>
+
+<ParamField body="from" type="string">
+  Your leased iMessage number in E.164 format. Required when not using `message_id`; optional override when using `message_id`.
+</ParamField>
+
+<ParamField body="message" type="string">
+  Full content of the message to react to (matches the latest matching message). Required when not using `message_id`.
+</ParamField>
+
+<ParamField body="allow_from_me" type="boolean" default="false">
+  Optional. Allow reacting to an outbound message sent by `from`. Defaults to `true` when `message_id` is an outbound message, otherwise `false`.
 </ParamField>
 
 ### imessage.read(params)
@@ -223,15 +263,19 @@ const res = await contiguity.imessage.typing({
   Sender E.164.
 </ParamField>
 
-### imessage.availability(params)
+### imessage.availability(target)
 
 <ParamField body="to" type="string" required>
-  Recipient E.164 phone number.
+  Recipient E.164 phone number or email (`{ to }` or a plain string).
 </ParamField>
 
-### Response (send / get / history / react / availability)
-<ResponseField name="message_id" type="string">
-  Message ID (send/react).
+### Response (react / read)
+<ResponseField name="status" type="string">
+  Action status (e.g., `"added"`, `"removed"`, `"read"`).
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Confirmation message.
 </ResponseField>
 
 <ResponseField name="metadata" type="object">

@@ -6,7 +6,7 @@
         }
     ],
     "info": {
-        "version": "v2026.7.29",
+        "version": "v2026.11.23",
         "title": "Domains API"
     },
     "components": {
@@ -22,6 +22,7 @@
     "paths": {
         "/": {
             "get": {
+                "description": "List all domains registered by you",
                 "security": [
                     {
                         "bearerAuth": []
@@ -41,11 +42,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -131,11 +132,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -183,11 +184,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -235,11 +236,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -287,11 +288,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -331,6 +332,7 @@
         },
         "/{domain}": {
             "delete": {
+                "description": "Delete a domain from your account",
                 "security": [
                     {
                         "bearerAuth": []
@@ -363,11 +365,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -415,11 +417,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -467,11 +469,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -519,11 +521,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -571,11 +573,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -613,6 +615,7 @@
                 }
             },
             "post": {
+                "description": "Register a domain for email sending",
                 "security": [
                     {
                         "bearerAuth": []
@@ -669,11 +672,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -788,11 +791,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -840,11 +843,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -892,11 +895,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -944,11 +947,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -986,6 +989,7 @@
                 }
             },
             "get": {
+                "description": "Get specific domain info",
                 "security": [
                     {
                         "bearerAuth": []
@@ -1018,11 +1022,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1164,11 +1168,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1216,11 +1220,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1268,11 +1272,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1320,11 +1324,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1785380854155
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.7.29"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",

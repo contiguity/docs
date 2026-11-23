@@ -6,7 +6,7 @@
         }
     ],
     "info": {
-        "version": "v2026.9.27",
+        "version": "v2026.11.23",
         "title": "Sending API"
     },
     "components": {
@@ -138,15 +138,45 @@
                                         ]
                                     },
                                     "headers": {
-                                        "type": "object",
-                                        "nullable": true,
-                                        "additionalProperties": {
-                                            "type": "string"
-                                        },
-                                        "description": "Custom email headers as key-value object",
+                                        "anyOf": [
+                                            {
+                                                "type": "object",
+                                                "additionalProperties": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "value": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "value"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "nullable": true
+                                            }
+                                        ],
+                                        "description": "Custom email headers as a key-value object or array of { name, value } pairs",
                                         "example": {
-                                            "X-Priority": "1"
+                                            "X-Custom-Header": "value"
                                         }
+                                    },
+                                    "email_intelligence": {
+                                        "type": "boolean",
+                                        "nullable": true,
+                                        "description": "Embed a tracking pixel in the HTML body. Fires an `email.opened` webhook the first time the email is viewed. Requires html.",
+                                        "example": true
                                     }
                                 },
                                 "required": [
@@ -172,11 +202,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -220,11 +250,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -272,11 +302,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -324,11 +354,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -376,981 +406,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Internal Server Error"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 500
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/whatsapp": {
-            "post": {
-                "description": "Send a WhatsApp message",
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "to": {
-                                        "type": "string",
-                                        "description": "Recipient's WhatsApp number. Must be in E.164 format.",
-                                        "example": "+1234567890"
-                                    },
-                                    "from": {
-                                        "type": "string",
-                                        "nullable": true,
-                                        "description": "Your leased WhatsApp number. If none is provided, we will use a random WhatsApp number of yours.",
-                                        "example": "+15555555555"
-                                    },
-                                    "message": {
-                                        "type": "string",
-                                        "description": "The WhatsApp message to send",
-                                        "example": "Hello, world!"
-                                    },
-                                    "fallback": {
-                                        "type": "object",
-                                        "nullable": true,
-                                        "properties": {
-                                            "when": {
-                                                "type": "array",
-                                                "items": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                        "whatsapp_unsupported",
-                                                        "whatsapp_fails"
-                                                    ]
-                                                },
-                                                "description": "When to fallback to SMS/RCS. If the recipient does not have WhatsApp, or if WhatsApp fails to send.",
-                                                "example": [
-                                                    "whatsapp_unsupported",
-                                                    "whatsapp_fails"
-                                                ]
-                                            },
-                                            "from": {
-                                                "type": "string",
-                                                "nullable": true,
-                                                "description": "Your leased SMS/RCS number. If none is provided, we will use a random SMS/RCS number of yours. In some instances, your WhatsApp number may support SMS/RCS, and we will fallback to that if left blank.",
-                                                "example": "+15555555555"
-                                            }
-                                        },
-                                        "required": [
-                                            "when"
-                                        ],
-                                        "description": "Should Contiguity fallback to SMS/RCS if the recipient does not have WhatsApp, or if WhatsApp fails to send?",
-                                        "example": {
-                                            "when": [
-                                                "whatsapp_unsupported",
-                                                "whatsapp_fails"
-                                            ],
-                                            "from": "+15555555555"
-                                        }
-                                    },
-                                    "attachments": {
-                                        "type": "array",
-                                        "nullable": true,
-                                        "items": {
-                                            "type": "string"
-                                        },
-                                        "maxItems": 10,
-                                        "description": "Attachments to send. Must be HTTPS-secured URLs with file extensions. Max 10 attachments, with a cumulative size of 50MB.",
-                                        "example": [
-                                            "https://example.com/image.png"
-                                        ]
-                                    }
-                                },
-                                "required": [
-                                    "to",
-                                    "message"
-                                ]
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Send a WhatsApp message",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "req_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "response"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "message_id": {
-                                                    "type": "string",
-                                                    "description": "The message's ID. Use it to refer to this message in the future, when checking the status of the message or finding it in the Console.",
-                                                    "example": "wapp_1234567890"
-                                                }
-                                            },
-                                            "required": [
-                                                "message_id"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Bad Request"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 400
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Unauthorized"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 401
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Forbidden"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 403
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Internal Server Error"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 500
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/whatsapp/typing": {
-            "post": {
-                "description": "Start or stop sending typing indicators over WhatsApp",
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "to": {
-                                        "type": "string",
-                                        "description": "Recipient's WhatsApp number. Must be in E.164 format.",
-                                        "example": "+1234567890"
-                                    },
-                                    "from": {
-                                        "type": "string",
-                                        "nullable": true,
-                                        "description": "Your leased WhatsApp number. If none is provided, we will use a random WhatsApp number of yours.",
-                                        "example": "+15555555555"
-                                    },
-                                    "action": {
-                                        "type": "string",
-                                        "enum": [
-                                            "start",
-                                            "stop"
-                                        ],
-                                        "description": "Whether to start or stop sending typing indicators",
-                                        "example": "start"
-                                    }
-                                },
-                                "required": [
-                                    "to",
-                                    "action"
-                                ]
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Start or stop sending typing indicators over WhatsApp",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "req_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "response"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "status": {
-                                                    "type": "string",
-                                                    "description": "Status of the typing indicator",
-                                                    "example": "started"
-                                                }
-                                            },
-                                            "required": [
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Bad Request"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 400
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Unauthorized"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 401
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Forbidden"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 403
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Internal Server Error"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 500
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/whatsapp/reactions": {
-            "post": {
-                "description": "Add or remove a reaction to a WhatsApp message",
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "to": {
-                                        "type": "string",
-                                        "description": "Recipient's WhatsApp number. Must be in E.164 format.",
-                                        "example": "+1234567890"
-                                    },
-                                    "action": {
-                                        "type": "string",
-                                        "enum": [
-                                            "add",
-                                            "remove"
-                                        ],
-                                        "description": "Whether to add or remove a reaction",
-                                        "example": "add"
-                                    },
-                                    "reaction": {
-                                        "type": "string",
-                                        "nullable": true,
-                                        "description": "The emoji reaction to send (e.g., '👍', '❤️', or :thumbs_up:, :heart:, :haha: etc.)",
-                                        "example": "👍"
-                                    },
-                                    "message": {
-                                        "type": "string",
-                                        "nullable": true,
-                                        "description": "Provide either a WhatsApp ID, or complete content of the message to react to.",
-                                        "example": "wa_1234567890"
-                                    }
-                                },
-                                "required": [
-                                    "to",
-                                    "action"
-                                ]
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Add or remove a reaction to a WhatsApp message",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "req_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "response"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "status": {
-                                                    "type": "string",
-                                                    "description": "Status of the reaction.",
-                                                    "example": "added"
-                                                },
-                                                "message": {
-                                                    "type": "string",
-                                                    "description": "Text description of the completed action.",
-                                                    "example": "Reaction added for +1 555 555 5555"
-                                                }
-                                            },
-                                            "required": [
-                                                "status",
-                                                "message"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Bad Request"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 400
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Unauthorized"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 401
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Forbidden"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 403
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1790546990555
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1457,11 +517,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1474,10 +534,31 @@
                                                     "type": "string",
                                                     "description": "The message's ID. Use it to refer to this message in the future, when checking the status of the message or finding it in the Console.",
                                                     "example": "text_1234567890"
+                                                },
+                                                "delivery": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "status": {
+                                                            "type": "string",
+                                                            "description": "Delivery handoff status.",
+                                                            "example": "queued"
+                                                        },
+                                                        "message": {
+                                                            "type": "string",
+                                                            "description": "Human-readable delivery status message.",
+                                                            "example": "Your message was successfully queued for delivery"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "status",
+                                                        "message"
+                                                    ],
+                                                    "description": "Delivery queue status"
                                                 }
                                             },
                                             "required": [
-                                                "message_id"
+                                                "message_id",
+                                                "delivery"
                                             ]
                                         }
                                     },
@@ -1505,11 +586,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1557,11 +638,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1609,11 +690,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1661,11 +742,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1787,11 +868,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1835,11 +916,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1887,11 +968,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1939,11 +1020,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1991,11 +1072,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2135,6 +1216,12 @@
                                         "description": "Optional iMessage bubble or screen effect.",
                                         "example": "confetti"
                                     },
+                                    "markdown": {
+                                        "type": "boolean",
+                                        "default": true,
+                                        "description": "Render the message as markdown. Defaults to true.",
+                                        "example": true
+                                    },
                                     "fast_track": {
                                         "type": "boolean",
                                         "description": "Fast track your request (bypassing any recommended rate limiting). Only available on leased numbers. Requires acceptance of the Fast Track Terms."
@@ -2161,11 +1248,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2178,10 +1265,31 @@
                                                     "type": "string",
                                                     "description": "The message's ID. Use it to refer to this message in the future, when checking the status of the message or finding it in the Console.",
                                                     "example": "imsg_1234567890"
+                                                },
+                                                "delivery": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "status": {
+                                                            "type": "string",
+                                                            "description": "Delivery handoff status.",
+                                                            "example": "queued"
+                                                        },
+                                                        "message": {
+                                                            "type": "string",
+                                                            "description": "Human-readable delivery status message.",
+                                                            "example": "Your iMessage has been queued for delivery"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "status",
+                                                        "message"
+                                                    ],
+                                                    "description": "Delivery queue status"
                                                 }
                                             },
                                             "required": [
-                                                "message_id"
+                                                "message_id",
+                                                "delivery"
                                             ]
                                         }
                                     },
@@ -2209,11 +1317,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2261,11 +1369,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2313,11 +1421,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2365,11 +1473,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2465,11 +1573,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2513,11 +1621,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2565,11 +1673,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2617,11 +1725,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2669,11 +1777,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2759,11 +1867,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2813,11 +1921,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2865,11 +1973,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2917,11 +2025,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2969,11 +2077,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3013,7 +2121,7 @@
         },
         "/imessage/reactions": {
             "post": {
-                "description": "Add or remove a reaction to an iMessage",
+                "description": "Add or remove a reaction to an iMessage. Use either message_id to react to a message, or provide to, from, and message manually.",
                 "security": [
                     {
                         "bearerAuth": []
@@ -3026,14 +2134,22 @@
                             "schema": {
                                 "type": "object",
                                 "properties": {
+                                    "message_id": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "description": "Option A: ID of the iMessage to react to (e.g. imsg_xxx or evt_xxx). Contiguity auto-fills the required fields.",
+                                        "example": "imsg_1234567890"
+                                    },
                                     "to": {
                                         "type": "string",
-                                        "description": "Recipient's iMessage address. E.164 phone number or email (e.g. name@icloud.com).",
+                                        "nullable": true,
+                                        "description": "Option B: Recipient's iMessage address. E.164 phone number or email (e.g. name@icloud.com). Required when not using message_id.",
                                         "example": "+1234567890"
                                     },
                                     "from": {
                                         "type": "string",
-                                        "description": "Your leased iMessage number that has been used to send messages to the recipient. Must be in E.164 format.",
+                                        "nullable": true,
+                                        "description": "Option B: Your leased iMessage number that has been used to send messages to the recipient. Must be in E.164 format. Optional when using message_id.",
                                         "example": "+15555555555"
                                     },
                                     "action": {
@@ -3060,22 +2176,20 @@
                                     },
                                     "message": {
                                         "type": "string",
-                                        "description": "The full content of the message to react to – Contiguity will find the latest message that matches.",
+                                        "nullable": true,
+                                        "description": "Option B: The full content of the message to react to – Contiguity will find the latest message that matches. Required when not using message_id.",
                                         "example": "Hello there!"
                                     },
                                     "allow_from_me": {
                                         "type": "boolean",
                                         "nullable": true,
-                                        "description": "If true, allow reacting to a message sent by `from` (your own outbound iMessage). Defaults to false.",
+                                        "description": "If true, allow reacting to a message sent by `from` (your own outbound iMessage). Defaults to true when message_id is an outbound message, otherwise false.",
                                         "example": false
                                     }
                                 },
                                 "required": [
-                                    "to",
-                                    "from",
                                     "action",
-                                    "tapback",
-                                    "message"
+                                    "tapback"
                                 ]
                             }
                         }
@@ -3083,7 +2197,7 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Add or remove a reaction to an iMessage",
+                        "description": "Add or remove a reaction to an iMessage. Use either message_id to react to a message, or provide to, from, and message manually.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -3095,11 +2209,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3149,11 +2263,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3201,11 +2315,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3253,11 +2367,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3305,11 +2419,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790546990555
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.9.27"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",

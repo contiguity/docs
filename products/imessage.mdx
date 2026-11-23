@@ -88,11 +88,11 @@ import InstallPY from '/snippets/install-py.mdx';
     ### imessage.send(params)
 
 <ParamField body="to" type="string" required>
-  The recipient's phone number in E.164 format (e.g., "+1234567890").
+  The recipient's E.164 phone number or iCloud email (e.g., `"+1234567890"` or `"name@icloud.com"`).
 </ParamField>
 
-<ParamField body="message" type="string" required>
-  The message content to send via iMessage.
+<ParamField body="message" type="string">
+  The message content to send via iMessage. Required unless `attachments` are provided.
 </ParamField>
 
 <ParamField body="from" type="string">
@@ -114,13 +114,21 @@ import InstallPY from '/snippets/install-py.mdx';
 </ParamField>
 
 <ParamField body="attachments" type="string[]">
-  Array of attachment URLs to include with the message. Supports images and other media.
+  Array of HTTPS attachment URLs to include with the message (max 10, 50MB cumulative).
 </ParamField>
 
-### imessage.availability(params)
+<ParamField body="effect" type="string">
+  Optional iMessage bubble or screen effect.
+</ParamField>
+
+<ParamField body="markdown" type="boolean" default="true">
+  Render the message as markdown. Defaults to `true`.
+</ParamField>
+
+### imessage.availability(target)
 
 <ParamField body="to" type="string" required>
-  Recipient phone number in E.164 format.
+  Recipient E.164 phone number or iCloud email (`{ to }` or a plain string).
 </ParamField>
 
 ### imessage.typing(params)

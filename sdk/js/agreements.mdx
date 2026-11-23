@@ -14,7 +14,7 @@ When an API error includes `agreement_url` (e.g. entitlement required), use `agr
 import { ContiguityError } from "contiguity";
 
 try {
-    await contiguity.text.send({ to: "+1234567890", message: "Hi" });
+    await contiguity.text.send({ to: "+1234567890", message: "Hi", fast_track: true });
 } catch (e) {
     if (e instanceof ContiguityError && e.data?.agreement_url) {
         await contiguity.agreements.accept(e.data.agreement_url);

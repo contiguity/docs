@@ -57,7 +57,6 @@
                                 ]
                             },
                             "products/imessage",
-                            "products/whatsapp",
                             "products/facetime",
                             "products/leases",
                             "products/intelligence",
@@ -91,7 +90,6 @@
                                     "sdk/js/otp",
                                     "sdk/js/domains",
                                     "sdk/js/imessage",
-                                    "sdk/js/whatsapp",
                                     "sdk/js/facetime",
                                     "sdk/js/conversations",
                                     "sdk/js/leases",
@@ -308,19 +306,6 @@
                                     "api-reference/product/identity/vr/redact"
                                 ]
                             }
-                        ]
-                    },
-                    {
-                        "group": "WhatsApp",
-                        "icon": {
-                            "name": "whatsapp",
-                            "style": "solid"
-                        },
-                        "pages": [
-                            "api-reference/product/whatsapp/send",
-                            "api-reference/product/whatsapp/typing",
-                            "api-reference/product/whatsapp/reactions",
-                            "api-reference/product/text/cancel"
                         ]
                     }
                 ]

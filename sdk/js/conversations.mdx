@@ -7,7 +7,7 @@ description: "Cancel queued sends with the Contiguity JavaScript SDK."
 
 ## Cancel a queued send
 
-Cancel a queued SMS, iMessage, or WhatsApp send. Repeat calls are idempotent.
+Cancel a queued SMS or iMessage send. Repeat calls are idempotent.
 
 ```typescript
 await contiguity.conversations.cancel("text_abc");
@@ -22,7 +22,7 @@ A successful cancel appends [`text.cancelled`](/api-reference/webhook/events#tex
 ### conversations.cancel(message)
 
 <ParamField body="message" type="string" required>
-  Message ID to cancel (`text_…`, `imessage_…`, or `whatsapp_…`). First argument.
+  Message ID to cancel (`text_…` or `imessage_…`). First argument.
 </ParamField>
 
 ### Response

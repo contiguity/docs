@@ -35,9 +35,7 @@ import InstallPY from '/snippets/install-py.mdx';
     Get detailed information about a specific domain, including verification status and DNS records.
 
     ```typescript
-    const res = await contiguity.domains.get({ 
-      domain: "example.com" 
-    });
+    const res = await contiguity.domains.get("example.com");
     ```
 
     ### Response
@@ -61,10 +59,9 @@ import InstallPY from '/snippets/install-py.mdx';
     Add a new domain to your account for sending emails.
 
     ```typescript
-    const res = await contiguity.domains.register({ 
-      domain: "example.com", 
-      region: "us-east-1", 
-      custom_return_path: "mail" 
+    const res = await contiguity.domains.register("example.com", {
+      region: "us-east-1",
+      custom_return_path: "mail"
     });
     ```
 
@@ -98,18 +95,14 @@ import InstallPY from '/snippets/install-py.mdx';
     You can also register a domain with minimal configuration:
 
     ```typescript
-    const res = await contiguity.domains.register({ 
-      domain: "example.com"
-    });
+    const res = await contiguity.domains.register("example.com");
     ```
 
     ## Delete a Domain
     Remove a domain from your account when it's no longer needed.
 
     ```typescript
-    const res = await contiguity.domains.delete({ 
-      domain: "example.com" 
-    });
+    const res = await contiguity.domains.delete("example.com");
     ```
 
     ### Response
@@ -131,30 +124,30 @@ import InstallPY from '/snippets/install-py.mdx';
 
     No parameters required. Returns all registered domains.
 
-    ### domains.get(params)
+    ### domains.get(domain)
 
     <ParamField body="domain" type="string" required>
-      The domain name to get details for (e.g., "example.com").
+      The domain name to get details for (e.g., `"example.com"`). First argument.
     </ParamField>
 
-    ### domains.register(params)
+    ### domains.register(domain, options?)
 
     <ParamField body="domain" type="string" required>
-      The domain name to register (e.g., "example.com"). Must be a valid domain you own.
+      The domain name to register (e.g., `"example.com"`). First argument.
     </ParamField>
 
     <ParamField body="region" type="string">
-      AWS region for domain setup. Common options: `"us-east-1"`, `"us-west-2"`, `"eu-west-1"`. Defaults to `"us-east-1"` if not specified.
+      Optional (in `options`). AWS region for domain setup. Defaults to `"us-east-1"`.
     </ParamField>
 
     <ParamField body="custom_return_path" type="string">
-      Custom return path subdomain for bounce handling. If set to `"mail"`, bounce emails will be handled at `mail.yourdomain.com`.
+      Optional (in `options`). Custom return path subdomain for bounce handling.
     </ParamField>
 
-    ### domains.delete(params)
+    ### domains.delete(domain)
 
     <ParamField body="domain" type="string" required>
-      The domain name to delete from your account (e.g., "example.com").
+      The domain name to delete from your account (e.g., `"example.com"`). First argument.
     </ParamField>
 
     ## Using Custom Domains

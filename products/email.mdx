@@ -120,18 +120,12 @@ import InstallPY from '/snippets/install-py.mdx';
   Blind carbon copy recipients. Can be a single email address or an array of addresses.
 </ParamField>
 
-<ParamField body="headers" type="object[]">
-  Custom email headers as an array of objects with `name` and `value` properties.
-  
-  <Expandable title="Header object structure">
-    <ParamField body="headers[].name" type="string" required>
-      The header name (e.g., "X-Campaign").
-    </ParamField>
-    
-    <ParamField body="headers[].value" type="string" required>
-      The header value.
-    </ParamField>
-  </Expandable>
+<ParamField body="headers" type="Record<string, string> | object[]">
+  Custom email headers as a key-value object (e.g., `{ "X-Campaign": "welcome" }`). The JS SDK also accepts `[{ name, value }]` and normalizes it automatically.
+</ParamField>
+
+<ParamField body="email_intelligence" type="boolean">
+  Embed a tracking pixel in the HTML body. Fires an [`email.opened`](/api-reference/webhook/events#email-opened) webhook the first time the email is viewed. Requires `html` (or `react`).
 </ParamField>
 
 import Snippet from '/snippets/mintlify.mdx';

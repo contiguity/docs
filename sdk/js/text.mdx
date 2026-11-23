@@ -30,7 +30,7 @@ const res = await contiguity.text.get("msg_...", { tracking: true });
 
 ## Cancel a queued send
 
-Works for SMS, iMessage, and WhatsApp. See [Conversations](/sdk/js/conversations).
+Works for SMS and iMessage. See [Conversations](/sdk/js/conversations).
 
 ```typescript
 await contiguity.conversations.cancel("text_abc");
@@ -67,8 +67,8 @@ await contiguity.text.react("remove", { reaction: "thumbsup", to: "+1234567890",
   Recipient phone number in E.164 format.
 </ParamField>
 
-<ParamField body="message" type="string" required>
-  The text message content.
+<ParamField body="message" type="string">
+  The text message content. Required unless `attachments` are provided.
 </ParamField>
 
 <ParamField body="from" type="string">
@@ -76,17 +76,21 @@ await contiguity.text.react("remove", { reaction: "thumbsup", to: "+1234567890",
 </ParamField>
 
 <ParamField body="attachments" type="string[]">
-  Optional array of attachment URLs (max 3) for MMS.
+  Optional array of HTTPS attachment URLs (max 3, 5MB cumulative) for MMS.
 </ParamField>
 
 <ParamField body="fast_track" type="boolean">
   Optional. Bypass recommended rate limiting on leased numbers. Requires Fast Track entitlement.
 </ParamField>
 
-### text.get(id)
+### text.get(id, params?)
 
 <ParamField body="id" type="string" required>
   Message ID returned from send or webhooks.
+</ParamField>
+
+<ParamField body="tracking" type="boolean" default="false">
+  Optional. Include full hop-by-hop tracking events.
 </ParamField>
 
 ### text.history(params)
@@ -101,6 +105,10 @@ await contiguity.text.react("remove", { reaction: "thumbsup", to: "+1234567890",
 
 <ParamField body="limit" type="number" default="20">
   Max number of messages to return.
+</ParamField>
+
+<ParamField body="tracking" type="boolean" default="false">
+  Optional. Include full hop-by-hop tracking events.
 </ParamField>
 
 ### text.react(action, params)

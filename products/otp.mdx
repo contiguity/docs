@@ -26,7 +26,7 @@ Contiguity offers a free OTP API that simplifies phone number verification using
         To verify a user's phone number, you'll first need to send them an OTP.
 
         ```typescript
-        const res = await contiguity.otp.new({ 
+        const res = await contiguity.otp.send({ 
             to: "+1234567890", 
             language: "en", 
             name: "MyApp" 
@@ -70,7 +70,7 @@ Contiguity offers a free OTP API that simplifies phone number verification using
 
     ## Parameters
 
-    ### otp.new(params)
+    ### otp.send(params)
 
     <ParamField body="to" type="string" required>
       The recipient's phone number in E.164 format (e.g., "+1234567890").
@@ -80,14 +80,14 @@ Contiguity offers a free OTP API that simplifies phone number verification using
       The language code for the OTP message. See supported languages below.
     </ParamField>
 
-    <ParamField body="name" type="string" required>
-      The name of your application or service. This will be included in the OTP message as "Your [name] code is...".
+    <ParamField body="name" type="string">
+      Optional app name included in the OTP message as "Your [name] code is...".
     </ParamField>
 
     ### otp.verify(params)
 
     <ParamField body="otp_id" type="string" required>
-      The unique OTP identifier returned from the `otp.new()` call.
+      The unique OTP identifier returned from the `otp.send()` call.
     </ParamField>
 
     <ParamField body="otp" type="string" required>
@@ -97,7 +97,7 @@ Contiguity offers a free OTP API that simplifies phone number verification using
     ### otp.resend(params)
 
     <ParamField body="otp_id" type="string" required>
-      The unique OTP identifier from the original `otp.new()` call.
+      The unique OTP identifier from the original `otp.send()` call.
     </ParamField>
 
     ## Reverse OTP

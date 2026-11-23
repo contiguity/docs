@@ -13,7 +13,7 @@ import InstallPY from '/snippets/install-py.mdx';
     
     ## Sending a message
     <Note>
-      Contiguity expects the recipient phone number to be formatted in E.164. You can attempt to pass numbers in formats like NANP, and the SDKs will try their best to convert it.
+      Contiguity expects the recipient phone number to be formatted in E.164. The JavaScript SDK does not convert formats.
     </Note>
 
     ```typescript
@@ -41,12 +41,16 @@ import InstallPY from '/snippets/install-py.mdx';
       The recipient's phone number in E.164 format (e.g., "+1234567890").
     </ParamField>
 
-    <ParamField body="message" type="string" required>
-      The text message content to send to the recipient.
+    <ParamField body="message" type="string">
+      The text message content to send to the recipient. Required unless `attachments` are provided.
     </ParamField>
 
     <ParamField body="from" type="string">
       Optionally, if you lease a number from Contiguity, you can provide it here to send from.
+    </ParamField>
+
+    <ParamField body="attachments" type="string[]">
+      Optional array of HTTPS attachment URLs (max 3, 5MB cumulative) for MMS.
     </ParamField>
   </Tab>
   

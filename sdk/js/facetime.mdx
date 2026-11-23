@@ -127,13 +127,13 @@ Check if a phone number or email supports FaceTime.
 
 ```javascript
 const { available } = await contiguity.facetime.availability("+15125550100");
-const { available } = await contiguity.facetime.availability("user@example.com");
+const { available } = await contiguity.facetime.availability({ to: "user@example.com" });
 ```
 
-### facetime.availability(to)
+### facetime.availability(target)
 
-<ParamField body="to" type="string" required>
-  E.164 phone number or FaceTime email.
+<ParamField body="target" type="string | { to: string }" required>
+  E.164 phone number or FaceTime email, or `{ to }`.
 </ParamField>
 
 ### Response

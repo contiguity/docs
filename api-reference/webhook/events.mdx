@@ -57,7 +57,9 @@ An incoming MMS message with attachments was received.
 }
 ```
 
-#### `text.incoming.rcs`
+### `text.incoming.rcs`
+-----
+An incoming RCS message was received.
 
 ```json
 {
@@ -217,6 +219,26 @@ An incoming email was received.
         "url": "https://api.contiguity.com/attachments/email/in_email_xxx/file.png"
       }
     ]
+  }
+}
+```
+
+### `email.opened`
+-----
+Fired once, on the first view of an outbound email sent with `email_intelligence: true`. Image proxies (Gmail) and privacy prefetching (Apple Mail Privacy Protection) can trigger this without a human viewing the email, and clients that block images never trigger it.
+
+```json
+{
+  "id": "evt_d61aCHRo18",
+  "type": "email.opened",
+  "timestamp": 1726502400000,
+  "api_version": "v2026.11.20",
+  "data": {
+    "email_id": "email_abc123",
+    "to": ["john.doe@example.com"],
+    "timestamp": 1726502400000,
+    "ip": "66.249.84.1",
+    "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)"
   }
 }
 ```

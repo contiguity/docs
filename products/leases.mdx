@@ -23,20 +23,17 @@ import InstallPY from '/snippets/install-py.mdx';
     ```
 
     ## Get Number Details
-    Get detailed information about a specific phone number, including capabilities and pricing.
+    Get detailed information about a specific phone number, including capabilities and pricing. If you lease the number, `lease_id`, `lease_status`, and `billing` are included automatically.
 
     ```typescript
-    const res = await contiguity.lease.get({ 
-      number: "+1234567890" 
-    });
+    const res = await contiguity.lease.get("+1234567890");
     ```
 
     ## Lease a Number
     Create a lease for a phone number to use it as a sender.
 
     ```typescript
-    const res = await contiguity.lease.create({ 
-      number: "+1234567890",
+    const res = await contiguity.lease.create("+1234567890", {
       billing_method: "monthly" // or "service_contract"
     });
     ```
@@ -44,9 +41,7 @@ import InstallPY from '/snippets/install-py.mdx';
     You can also lease a number with default billing:
 
     ```typescript
-    const res = await contiguity.lease.create({ 
-      number: "+1234567890"
-    });
+    const res = await contiguity.lease.create("+1234567890");
     ```
 
     ## View Leased Numbers
@@ -57,12 +52,10 @@ import InstallPY from '/snippets/install-py.mdx';
     ```
 
     ## Get Lease Details
-    Get detailed information about a specific lease.
+    Alias of `lease.get(number)` — returns number and lease details for a leased number.
 
     ```typescript
-    const res = await contiguity.lease.details({ 
-      number: "+1234567890" 
-    });
+    const res = await contiguity.lease.details("+1234567890");
     ```
 
     ## Configure a lease
@@ -78,45 +71,49 @@ import InstallPY from '/snippets/install-py.mdx';
     ## Call forwarding
     Forward inbound calls on a leased number to a number you own. Enabling may queue before it becomes active. See the [Call Forwarding API](/api-reference/product/leases/call-forwarding).
 
+    ```typescript
+    await contiguity.lease.forwarding.enable("+13059478667", { to: "+15551234567" });
+    const forwarding = await contiguity.lease.forwarding.get("+13059478667");
+    await contiguity.lease.forwarding.disable("+13059478667");
+    ```
+
     ## Terminate a Lease
     End a lease for a phone number when you no longer need it.
 
     ```typescript
-    const res = await contiguity.lease.terminate({ 
-      number: "+1234567890" 
-    });
+    const res = await contiguity.lease.terminate("+1234567890");
     ```
 
     ## Parameters
 
-    ### lease.available()
+    ### lease.available(options?)
 
-    No parameters required. Returns all available numbers for leasing.
+    Optional `{ filter: { status?, capabilities?, location? } }`. Returns available numbers for leasing.
 
-    ### lease.get(params)
+    ### lease.get(number)
 
     <ParamField body="number" type="string" required>
-      The phone number to get details for, in E.164 format (e.g., "+1234567890").
+      The phone number to get details for, in E.164 format (e.g., "+1234567890"). First argument.
     </ParamField>
 
-    ### lease.create(params)
+    ### lease.create(number, options?)
 
     <ParamField body="number" type="string" required>
-      The phone number to lease, in E.164 format (e.g., "+1234567890").
+      The phone number to lease, in E.164 format (e.g., "+1234567890"). First argument.
     </ParamField>
 
     <ParamField body="billing_method" type="string">
-      The billing method for the lease. Options: `"monthly"` for recurring monthly charges, `"service_contract"` for contract-based billing.
+      Optional (in `options`). `"monthly"` for recurring monthly charges or `"service_contract"` for contract-based billing.
     </ParamField>
 
-    ### lease.leased()
+    ### lease.leased(options?)
 
-    No parameters required. Returns all currently leased numbers.
+    Optional `{ filter: { status?, capabilities?, location? } }`. Returns all currently leased numbers.
 
-    ### lease.details(params)
+    ### lease.details(number)
 
     <ParamField body="number" type="string" required>
-      The leased phone number to get details for, in E.164 format (e.g., "+1234567890").
+      The leased phone number to get details for, in E.164 format (e.g., "+1234567890"). First argument.
     </ParamField>
 
     ### lease.configure(params)
@@ -129,10 +126,20 @@ import InstallPY from '/snippets/install-py.mdx';
       Failover config: `enabled`, `mode` (`"all"` or `"selective"`), `numbers` (E.164[] when selective).
     </ParamField>
 
-    ### lease.terminate(params)
+    ### lease.forwarding.{get, enable, disable}
 
     <ParamField body="number" type="string" required>
-      The leased phone number to terminate, in E.164 format (e.g., "+1234567890").
+      Your leased phone number in E.164 format. First argument.
+    </ParamField>
+
+    <ParamField body="to" type="string">
+      Destination E.164 phone number (`enable(number, { to })`).
+    </ParamField>
+
+    ### lease.terminate(number)
+
+    <ParamField body="number" type="string" required>
+      The leased phone number to terminate, in E.164 format (e.g., "+1234567890"). First argument.
     </ParamField>
 
     ## Using Leased Numbers

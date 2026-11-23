@@ -80,6 +80,40 @@
                 }
             }
         },
+        "text.incoming.rcs": {
+            "post": {
+                "summary": "Incoming RCS",
+                "description": "An incoming RCS message was received.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TextIncomingRCSEvent"
+                            },
+                            "example": {
+                                "id": "evt_d61aCHRo18",
+                                "type": "text.incoming.rcs",
+                                "timestamp": 1726502400,
+                                "api_version": "v2025.9.7",
+                                "data": {
+                                    "from": "+15551234567",
+                                    "to": "+15559876543",
+                                    "body": "Hello over RCS",
+                                    "timestamp": 1726502400,
+                                    "attachments": []
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Webhook received"
+                    }
+                }
+            }
+        },
         "text.delivery.confirmed": {
             "post": {
                 "summary": "Delivery confirmed",
@@ -200,39 +234,6 @@
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "message_id": "imessage_abc123",
-                                    "timestamp": 1726502400
-                                }
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Webhook received"
-                    }
-                }
-            }
-        },
-        "whatsapp.cancelled": {
-            "post": {
-                "summary": "Queued WhatsApp send cancelled",
-                "description": "Fired when you cancel a queued send (`POST /conversations/cancel/{msg_id}`). Does not mean the message was unsent \u2014 an in-flight send may still go out.",
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/WhatsAppCancelledEvent"
-                            },
-                            "example": {
-                                "id": "evt_d61aCHRo18",
-                                "type": "whatsapp.cancelled",
-                                "timestamp": 1726502400,
-                                "api_version": "v2025.9.7",
-                                "data": {
-                                    "from": "+15551234567",
-                                    "to": "+15559876543",
-                                    "message_id": "whatsapp_abc123",
                                     "timestamp": 1726502400
                                 }
                             }
@@ -410,6 +411,42 @@
                                             "url": "https://api.contiguity.com/attachments/email/in_email_xxx/file.png"
                                         }
                                     ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Webhook received"
+                    }
+                }
+            }
+        },
+        "email.opened": {
+            "post": {
+                "summary": "Email opened",
+                "description": "Fired once, on the first view of an outbound email sent with `email_intelligence: true`.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailOpenedEvent"
+                            },
+                            "example": {
+                                "id": "evt_d61aCHRo18",
+                                "type": "email.opened",
+                                "timestamp": 1726502400000,
+                                "api_version": "v2026.11.20",
+                                "data": {
+                                    "email_id": "email_abc123",
+                                    "to": [
+                                        "john.doe@example.com"
+                                    ],
+                                    "timestamp": 1726502400000,
+                                    "ip": "66.249.84.1",
+                                    "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)"
                                 }
                             }
                         }
@@ -1202,6 +1239,29 @@
                     }
                 ]
             },
+            "TextIncomingRCSEvent": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/WebhookEvent"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "const": "text.incoming.rcs"
+                            },
+                            "data": {
+                                "$ref": "#/components/schemas/TextIncomingMMSData"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "data"
+                        ],
+                        "additionalProperties": false
+                    }
+                ]
+            },
             "TextDeliveryConfirmedEvent": {
                 "allOf": [
                     {
@@ -1319,29 +1379,6 @@
                     }
                 ]
             },
-            "WhatsAppCancelledEvent": {
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/WebhookEvent"
-                    },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "type": {
-                                "const": "whatsapp.cancelled"
-                            },
-                            "data": {
-                                "$ref": "#/components/schemas/MessageCancelledData"
-                            }
-                        },
-                        "required": [
-                            "type",
-                            "data"
-                        ],
-                        "additionalProperties": false
-                    }
-                ]
-            },
             "IMessageIncomingEvent": {
                 "allOf": [
                     {
@@ -1424,6 +1461,67 @@
                             },
                             "data": {
                                 "$ref": "#/components/schemas/EmailIncomingData"
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "data"
+                        ],
+                        "additionalProperties": false
+                    }
+                ]
+            },
+            "EmailOpenedData": {
+                "type": "object",
+                "properties": {
+                    "email_id": {
+                        "type": "string"
+                    },
+                    "to": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "timestamp": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "ip": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "user_agent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "email_id",
+                    "to",
+                    "timestamp",
+                    "ip",
+                    "user_agent"
+                ],
+                "additionalProperties": false
+            },
+            "EmailOpenedEvent": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/WebhookEvent"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "const": "email.opened"
+                            },
+                            "data": {
+                                "$ref": "#/components/schemas/EmailOpenedData"
                             }
                         },
                         "required": [

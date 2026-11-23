@@ -6,7 +6,7 @@
         }
     ],
     "info": {
-        "version": "v2026.10.1",
+        "version": "v2026.11.23",
         "title": "Leasing API"
     },
     "components": {
@@ -42,11 +42,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -132,8 +132,10 @@
                                                                     "T-Mobile",
                                                                     "AT&T",
                                                                     "Verizon",
+                                                                    "Twilio",
                                                                     "Contiguity",
-                                                                    "International Partner"
+                                                                    "International Partner",
+                                                                    "Unknown"
                                                                 ],
                                                                 "description": "Carrier name",
                                                                 "example": "T-Mobile"
@@ -155,7 +157,8 @@
                                                                                 "mms",
                                                                                 "rcs",
                                                                                 "imessage",
-                                                                                "whatsapp"
+                                                                                "facetime_audio",
+                                                                                "voice"
                                                                             ]
                                                                         },
                                                                         "description": "Supported channels",
@@ -204,7 +207,6 @@
                                                                             "type": "string",
                                                                             "enum": [
                                                                                 "imessage_entitlement_required",
-                                                                                "whatsapp_entitlement_required",
                                                                                 "enterprise_plan_required"
                                                                             ]
                                                                         },
@@ -310,11 +312,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -362,11 +364,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -414,11 +416,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -466,11 +468,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -543,11 +545,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -580,7 +582,7 @@
                                                                 "active",
                                                                 "queued"
                                                             ],
-                                                            "description": "`active` once applied. `queued` while the change is pending",
+                                                            "description": "`active` once applied. `queued` when the change has been accepted and is being applied",
                                                             "example": "queued"
                                                         },
                                                         "estimated_completion": {
@@ -628,11 +630,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -680,11 +682,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -732,11 +734,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -784,11 +786,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -880,11 +882,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -917,7 +919,7 @@
                                                                 "active",
                                                                 "queued"
                                                             ],
-                                                            "description": "`active` once applied. `queued` while the change is pending",
+                                                            "description": "`active` once applied. `queued` when the change has been accepted and is being applied",
                                                             "example": "queued"
                                                         },
                                                         "estimated_completion": {
@@ -965,11 +967,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1017,11 +1019,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1069,11 +1071,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1121,11 +1123,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1218,11 +1220,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1245,6 +1247,7 @@
                                                     "type": "string",
                                                     "enum": [
                                                         "active",
+                                                        "paused",
                                                         "expired",
                                                         "terminated"
                                                     ],
@@ -1355,11 +1358,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1407,11 +1410,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1459,11 +1462,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1511,11 +1514,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1604,11 +1607,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1641,7 +1644,7 @@
                                                                 "active",
                                                                 "queued"
                                                             ],
-                                                            "description": "`active` once applied. `queued` while the change is pending",
+                                                            "description": "`active` once applied. `queued` when the change has been accepted and is being applied",
                                                             "example": "queued"
                                                         },
                                                         "estimated_completion": {
@@ -1689,11 +1692,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1741,11 +1744,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1793,11 +1796,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1845,11 +1848,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -1909,11 +1912,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2001,7 +2004,8 @@
                                                                     "Verizon",
                                                                     "Twilio",
                                                                     "Contiguity",
-                                                                    "International Partner"
+                                                                    "International Partner",
+                                                                    "Unknown"
                                                                 ],
                                                                 "description": "Carrier name",
                                                                 "example": "T-Mobile"
@@ -2023,7 +2027,8 @@
                                                                                 "mms",
                                                                                 "rcs",
                                                                                 "imessage",
-                                                                                "whatsapp"
+                                                                                "facetime_audio",
+                                                                                "voice"
                                                                             ]
                                                                         },
                                                                         "description": "Supported channels",
@@ -2072,7 +2077,6 @@
                                                                             "type": "string",
                                                                             "enum": [
                                                                                 "imessage_entitlement_required",
-                                                                                "whatsapp_entitlement_required",
                                                                                 "enterprise_plan_required"
                                                                             ]
                                                                         },
@@ -2237,11 +2241,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2289,11 +2293,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2341,11 +2345,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2393,11 +2397,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2470,11 +2474,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2541,11 +2545,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2593,11 +2597,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2645,11 +2649,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2697,11 +2701,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2813,11 +2817,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2886,11 +2890,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2938,11 +2942,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -2990,11 +2994,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3042,11 +3046,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3119,11 +3123,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3202,7 +3206,8 @@
                                                         "Verizon",
                                                         "Twilio",
                                                         "Contiguity",
-                                                        "International Partner"
+                                                        "International Partner",
+                                                        "Unknown"
                                                     ],
                                                     "description": "Carrier name",
                                                     "example": "T-Mobile"
@@ -3224,7 +3229,8 @@
                                                                     "mms",
                                                                     "rcs",
                                                                     "imessage",
-                                                                    "whatsapp"
+                                                                    "facetime_audio",
+                                                                    "voice"
                                                                 ]
                                                             },
                                                             "description": "Supported channels",
@@ -3273,7 +3279,6 @@
                                                                 "type": "string",
                                                                 "enum": [
                                                                     "imessage_entitlement_required",
-                                                                    "whatsapp_entitlement_required",
                                                                     "enterprise_plan_required"
                                                                 ]
                                                             },
@@ -3341,6 +3346,7 @@
                                                     "type": "string",
                                                     "enum": [
                                                         "active",
+                                                        "paused",
                                                         "expired",
                                                         "terminated"
                                                     ],
@@ -3426,11 +3432,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3478,11 +3484,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3530,11 +3536,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
@@ -3582,11 +3588,11 @@
                                         },
                                         "timestamp": {
                                             "type": "number",
-                                            "example": 1790897739135
+                                            "example": 1795423150596
                                         },
                                         "api_version": {
                                             "type": "string",
-                                            "example": "v2026.10.1"
+                                            "example": "v2026.11.23"
                                         },
                                         "object": {
                                             "type": "string",
