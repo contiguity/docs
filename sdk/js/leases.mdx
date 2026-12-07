@@ -321,7 +321,7 @@ await contiguity.lease.forwarding.disable("+13059478667");
 </ResponseField>
 
 <ResponseField name="call_forwarding" type="object">
-  Current forwarding state: `enabled` (`boolean`), `to` (`string | null`), `status` (`"active"` | `"queued"`), and `estimated_completion` (`number | null`).
+  Current forwarding state: `enabled` (`boolean`), `to` (`string | null`), `status` (`"active"` | `"queued"`), and `estimated_completion` (`string | null`, ISO-8601 UTC timestamp).
 </ResponseField>
 
 <ResponseField name="metadata" type="object">

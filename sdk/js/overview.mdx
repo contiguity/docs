@@ -24,7 +24,8 @@ const contiguity = new Contiguity();
 
 // With options
 const contiguity = new Contiguity("contiguity_sk_...", {
-  debug: true   // request logging (default: false)
+  debug: true,                      // request logging (default: false)
+  base_url: "https://api.contiguity.com" // override API base URL
 });
 ```
 
@@ -32,6 +33,10 @@ const contiguity = new Contiguity("contiguity_sk_...", {
 
 <ParamField body="debug" type="boolean" default="false">
   When `true`, enables request logging for debugging.
+</ParamField>
+
+<ParamField body="base_url" type="string" default="https://api.contiguity.com">
+  Override the API base URL. Trailing slashes are stripped automatically.
 </ParamField>
 
 ## Quick Start
@@ -80,7 +85,7 @@ Clean responses with metadata separate from the main data:
 
 ## Errors
 
-On API errors the SDK throws `ContiguityError` (subclass of `Error`) with `message`, `status` (HTTP status), and optional `code`.
+On API errors the SDK throws `ContiguityError` (subclass of `Error`) with `message`, `status` (HTTP status), optional `code`, and optional `data` (`request_id`, `agreement_url`, `product`, `resets_at`).
 
 ```typescript
 import { ContiguityError } from "contiguity";
@@ -88,7 +93,7 @@ try {
   await contiguity.text.send({ to: "+1234567890", message: "Hi" });
 } catch (e) {
   if (e instanceof ContiguityError) {
-    console.error(e.status, e.message);
+    console.error(e.status, e.message, e.data?.request_id);
   }
 }
 ```

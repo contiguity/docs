@@ -94,6 +94,7 @@
                                     "sdk/js/conversations",
                                     "sdk/js/leases",
                                     "sdk/js/intelligence",
+                                    "sdk/js/identity",
                                     "sdk/js/entitlements",
                                     "sdk/js/webhooks"
                                 ]

@@ -20,6 +20,15 @@ const res = await contiguity.text.send({
 });
 ```
 
+## Reply to an incoming webhook
+
+`reply()` swaps `to`/`from` from a parsed incoming webhook event.
+
+```typescript
+const event = contiguity.webhook.parse(raw_body);
+await contiguity.text.reply(event, { message: "Got it, thanks!" });
+```
+
 ## Fetch a message
 
 ```typescript

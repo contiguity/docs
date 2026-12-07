@@ -76,12 +76,16 @@ Contiguity offers a free OTP API that simplifies phone number verification using
       The recipient's phone number in E.164 format (e.g., "+1234567890").
     </ParamField>
 
-    <ParamField body="language" type="string" required>
-      The language code for the OTP message. See supported languages below.
+    <ParamField body="language" type="string" default="en">
+      The language code for the OTP message. Defaults to `"en"`. See supported languages below.
     </ParamField>
 
     <ParamField body="name" type="string">
       Optional app name included in the OTP message as "Your [name] code is...".
+    </ParamField>
+
+    <ParamField body="attempts" type="3 | 5 | 'unlimited'" default="3">
+      Maximum verification attempts allowed before the OTP is invalidated (`3`, `5`, or `"unlimited"`). Defaults to `3`. Failed guesses return `attempts_remaining` until lockout (`0`).
     </ParamField>
 
     ### otp.verify(params)

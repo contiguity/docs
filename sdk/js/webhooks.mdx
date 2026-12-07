@@ -69,14 +69,16 @@ Parse webhooks and reply to incoming messages. `reply()` prefills `to`/`from` fr
 
 ## Verify
 
-**`contiguity.webhook.verify(rawBody, signatureHeader, secret, toleranceSeconds?)`**
+**`contiguity.webhook.verify(rawBody, signatureHeader, secret, toleranceSeconds?)`**  
+**`contiguity.webhook.verify(req, secret, toleranceSeconds?)`**
 
 - **rawBody:** The exact raw request body (string or buffer). Never re-serialize JSON (e.g. do not use `JSON.stringify(req.body)`).
 - **signatureHeader:** Value of the `Contiguity-Signature` header. Format: `t=<timestamp>,v1=<hex>`.
+- **req:** Request-like object with `rawBody` or `body` (string or `Buffer`) and `headers` (plain object or Web `Headers`).
 - **secret:** Your webhook signing secret.
 - **toleranceSeconds:** Optional. If set (e.g. `300`), rejects if `|now - t| > toleranceSeconds`.
 
-Returns `true` if the signature is valid, `false` otherwise. Verification uses HMAC-SHA256 of `t + "." + raw_body` with the secret and constant-time comparison to `v1`.
+Returns `true` if the signature is valid, `false` otherwise. Verification uses HMAC-SHA256 of `t + "." + raw_body` with the secret and constant-time comparison to `v1`. Standalone helpers `verifyWebhookSignature` and `parseWebhookPayload` are also exported from `"contiguity"`.
 
 ---
 
@@ -118,7 +120,7 @@ All events include:
 - **data:** object (event-specific)
 
 **Event types (examples):**  
-`text.incoming.sms`, `text.incoming.mms`, `text.incoming.rcs`, `text.delivery.confirmed`, `text.delivery.failed`, `text.cancelled`, `imessage.incoming`, `imessage.cancelled`, `numbers.substitution`, `otp.reverse.verified`, `email.incoming`, `email.opened`, `facetime.call.initiated`, `facetime.call.ringing`, `facetime.call.answered`, `facetime.call.rejected`, `facetime.call.ended`, `facetime.call.failed`, `identity.verification_session.started`, `identity.verification_session.processing`, `identity.verification_session.verified`, `identity.verification_session.failed`, `identity.verification_session.requires_input`, `identity.verification_session.manually_approved`, `identity.verification_session.manually_denied`, `identity.verification_report.generated`.
+`text.incoming.sms`, `text.incoming.mms`, `text.incoming.rcs`, `text.delivery.confirmed`, `text.delivery.failed`, `text.cancelled`, `imessage.incoming`, `imessage.cancelled`, `numbers.substitution`, `numbers.delayed`, `otp.reverse.verified`, `email.incoming`, `email.opened`, `facetime.call.initiated`, `facetime.call.ringing`, `facetime.call.answered`, `facetime.call.rejected`, `facetime.call.ended`, `facetime.call.failed`, `identity.verification_session.started`, `identity.verification_session.processing`, `identity.verification_session.verified`, `identity.verification_session.failed`, `identity.verification_session.requires_input`, `identity.verification_session.manually_approved`, `identity.verification_session.manually_denied`, `identity.verification_report.generated`.
 
 ---
 

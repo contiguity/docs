@@ -1,0 +1,75 @@
+---
+title: 'Identity'
+icon: "fingerprint"
+iconType: "solid"
+description: "Look up IP geolocation metadata using the Contiguity JavaScript SDK."
+---
+
+`contiguity.identity.ip`
+
+<Warning>
+  Requires the `identity` entitlement.
+</Warning>
+
+## IP Geolocation Lookup
+
+Look up geolocation metadata, timezone, and EU status for an IP address.
+
+```typescript
+const res = await contiguity.identity.ip("67.68.123.123");
+```
+
+### identity.ip(address)
+
+<ParamField body="address" type="string" required>
+  IPv4 or IPv6 address to look up.
+</ParamField>
+
+### Response
+
+<ResponseField name="ip" type="string">
+  The looked-up IP address.
+</ResponseField>
+
+<ResponseField name="location" type="object">
+  Geolocation details.
+  <Expandable title="Location properties">
+    <ResponseField name="location.country" type="string">
+      Country code or name.
+    </ResponseField>
+    <ResponseField name="location.region" type="string">
+      Region or state.
+    </ResponseField>
+    <ResponseField name="location.city" type="string">
+      City name.
+    </ResponseField>
+    <ResponseField name="location.coordinates" type="object">
+      `{ latitude: number, longitude: number }`.
+    </ResponseField>
+    <ResponseField name="location.accuracy" type="number">
+      Approximate accuracy radius.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="timezone" type="string">
+  IANA timezone identifier.
+</ResponseField>
+
+<ResponseField name="isEU" type="boolean">
+  Whether the IP resolves inside the European Union.
+</ResponseField>
+
+<ResponseField name="metadata" type="object">
+  Request metadata: id, timestamp, api_version, object.
+</ResponseField>
+
+## Types
+
+```typescript
+import type { IdentityIPResponse } from "contiguity";
+```
+
+import Snippet from '/snippets/mintlify.mdx';
+
+<Snippet />

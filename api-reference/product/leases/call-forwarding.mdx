@@ -11,7 +11,7 @@ iconType: "solid"
     The path `number` must be a number you lease, in E.164.
 </Note>
 
-`call_forwarding.status` is `active` once the change is on the line. It is `queued` while the change is pending. `estimated_completion` is a millisecond timestamp while queued, and `null` once active. `to` is `null` when forwarding is disabled.
+`call_forwarding.status` is `active` once the change is on the line. It is `queued` while the change is pending. `estimated_completion` is an ISO-8601 UTC timestamp while queued, and `null` once active. `to` is `null` when forwarding is disabled.
 
 import Snippet from '/snippets/mintlify.mdx';
 
