@@ -21,13 +21,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "text.incoming.sms",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "body": "Hello world",
-                                    "timestamp": 1726502400
+                                    "timestamp": "2024-09-16T16:00:00.000Z"
                                 }
                             }
                         }
@@ -54,13 +54,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "text.incoming.mms",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "body": "Check out this image!",
-                                    "timestamp": 1726502400,
+                                    "timestamp": "2024-09-16T16:00:00.000Z",
                                     "attachments": [
                                         {
                                             "url": "https://api.contiguity.com/attachments/15551234567/15559876543/image.jpg",
@@ -94,13 +94,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "text.incoming.rcs",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "body": "Hello over RCS",
-                                    "timestamp": 1726502400,
+                                    "timestamp": "2024-09-16T16:00:00.000Z",
                                     "attachments": []
                                 }
                             }
@@ -128,13 +128,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "text.delivery.confirmed",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "message_id": "msg_abc123",
-                                    "timestamp": 1726502400
+                                    "timestamp": "2024-09-16T16:00:00.000Z"
                                 }
                             }
                         }
@@ -161,13 +161,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "text.delivery.failed",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "message_id": "msg_abc123",
-                                    "timestamp": 1726502400,
+                                    "timestamp": "2024-09-16T16:00:00.000Z",
                                     "error": "Carrier never provided delivery confirmation. Your message may have delivered, but Contiguity has no idea if it did."
                                 }
                             }
@@ -184,7 +184,7 @@
         "text.cancelled": {
             "post": {
                 "summary": "Queued SMS/MMS send cancelled",
-                "description": "Fired when you cancel a queued send (`POST /conversations/cancel/{msg_id}`). Does not mean the message was unsent \u2014 an in-flight send may still go out.",
+                "description": "Fired when you cancel a queued send (`POST /conversations/cancel/{msg_id}`). Does not mean the message was unsent — an in-flight send may still go out.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -195,13 +195,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "text.cancelled",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "message_id": "text_abc123",
-                                    "timestamp": 1726502400
+                                    "timestamp": "2024-09-16T16:00:00.000Z"
                                 }
                             }
                         }
@@ -217,7 +217,7 @@
         "imessage.cancelled": {
             "post": {
                 "summary": "Queued iMessage send cancelled",
-                "description": "Fired when you cancel a queued send (`POST /conversations/cancel/{msg_id}`). Does not mean the message was unsent \u2014 an in-flight send may still go out.",
+                "description": "Fired when you cancel a queued send (`POST /conversations/cancel/{msg_id}`). Does not mean the message was unsent — an in-flight send may still go out.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -228,13 +228,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "imessage.cancelled",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "message_id": "imessage_abc123",
-                                    "timestamp": 1726502400
+                                    "timestamp": "2024-09-16T16:00:00.000Z"
                                 }
                             }
                         }
@@ -261,13 +261,13 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "imessage.incoming",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "from": "+15551234567",
                                     "to": "+15559876543",
                                     "body": "Hello from iMessage",
-                                    "timestamp": 1726502400,
+                                    "timestamp": "2024-09-16T16:00:00.000Z",
                                     "attachments": []
                                 }
                             }
@@ -295,14 +295,14 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "numbers.substitution",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.9.7",
                                 "data": {
                                     "original_number": "+15551111111",
                                     "used_number": "+15552222222",
                                     "reason": "requested_unavailable_random_used",
                                     "message_id": "msg_abc123",
-                                    "timestamp": 1726502400
+                                    "timestamp": "2024-09-16T16:00:00.000Z"
                                 }
                             }
                         }
@@ -329,7 +329,7 @@
                             "example": {
                                 "id": "evt_dgUIkRo18",
                                 "type": "otp.reverse.verified",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2026.8.20",
                                 "data": {
                                     "otp_id": "r_otp_123456",
@@ -366,7 +366,7 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "email.incoming",
-                                "timestamp": 1726502400,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2025.12.7",
                                 "data": {
                                     "email_id": "in_email_xxx",
@@ -389,7 +389,7 @@
                                         "html": "<p>Hello world</p>",
                                         "raw": "raw MIME email"
                                     },
-                                    "timestamp": 1726502400,
+                                    "timestamp": "2024-09-16T16:00:00.000Z",
                                     "headers": {
                                         "return-path": [
                                             {
@@ -437,14 +437,14 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "email.opened",
-                                "timestamp": 1726502400000,
+                                "timestamp": "2024-09-16T16:00:00.000Z",
                                 "api_version": "v2026.11.20",
                                 "data": {
                                     "email_id": "email_abc123",
                                     "to": [
                                         "john.doe@example.com"
                                     ],
-                                    "timestamp": 1726502400000,
+                                    "timestamp": "2024-09-16T16:00:00.000Z",
                                     "ip": "66.249.84.1",
                                     "user_agent": "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0 (via ggpht.com GoogleImageProxy)"
                                 }
@@ -473,7 +473,7 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "facetime.call.initiated",
-                                "timestamp": 1758998599994,
+                                "timestamp": "2025-09-27T18:43:19.994Z",
                                 "api_version": "v2026.9.27",
                                 "data": {
                                     "call_id": "call_ftaAbCdEfGhIjKlMnOp",
@@ -522,7 +522,7 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "facetime.call.ringing",
-                                "timestamp": 1758998605000,
+                                "timestamp": "2025-09-27T18:43:25.000Z",
                                 "api_version": "v2026.9.27",
                                 "data": {
                                     "call_id": "call_ftaAbCdEfGhIjKlMnOp",
@@ -571,7 +571,7 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "facetime.call.answered",
-                                "timestamp": 1758998615578,
+                                "timestamp": "2025-09-27T18:43:35.578Z",
                                 "api_version": "v2026.9.27",
                                 "data": {
                                     "call_id": "call_ftaAbCdEfGhIjKlMnOp",
@@ -622,7 +622,7 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "facetime.call.rejected",
-                                "timestamp": 1758998620000,
+                                "timestamp": "2025-09-27T18:43:40.000Z",
                                 "api_version": "v2026.9.27",
                                 "data": {
                                     "call_id": "call_ftaAbCdEfGhIjKlMnOp",
@@ -666,7 +666,7 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "facetime.call.failed",
-                                "timestamp": 1758998601000,
+                                "timestamp": "2025-09-27T18:43:21.000Z",
                                 "api_version": "v2026.9.27",
                                 "data": {
                                     "call_id": "call_ftaAbCdEfGhIjKlMnOp",
@@ -710,7 +710,7 @@
                             "example": {
                                 "id": "evt_d61aCHRo18",
                                 "type": "facetime.call.ended",
-                                "timestamp": 1758998689511,
+                                "timestamp": "2025-09-27T18:44:49.511Z",
                                 "api_version": "v2026.9.27",
                                 "data": {
                                     "call_id": "call_ftaAbCdEfGhIjKlMnOp",
@@ -755,9 +755,9 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64",
-                        "description": "Unix timestamp (seconds)."
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO-8601 UTC timestamp."
                     },
                     "api_version": {
                         "type": "string"
@@ -809,8 +809,8 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     }
                 },
                 "required": [
@@ -833,8 +833,8 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     },
                     "attachments": {
                         "type": "array",
@@ -865,8 +865,8 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     }
                 },
                 "required": [
@@ -889,8 +889,8 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     },
                     "error": {
                         "type": "string"
@@ -918,8 +918,8 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     },
                     "attachments": {
                         "type": "array",
@@ -953,8 +953,8 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     }
                 },
                 "required": [
@@ -1156,8 +1156,8 @@
                         "$ref": "#/components/schemas/EmailBody"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     },
                     "headers": {
                         "$ref": "#/components/schemas/EmailHeaders"
@@ -1321,8 +1321,8 @@
                         "type": "string"
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     }
                 },
                 "required": [
@@ -1484,8 +1484,8 @@
                         }
                     },
                     "timestamp": {
-                        "type": "integer",
-                        "format": "int64"
+                        "type": "string",
+                        "format": "date-time"
                     },
                     "ip": {
                         "type": [

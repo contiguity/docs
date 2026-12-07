@@ -56,6 +56,9 @@ When using the API, attach an `Authorization` header that's equal to `Token YOUR
     Authentication is required for most endpoints Contiguity provides.
 </Note>
 
+## Timestamps
+Every timestamp Contiguity returns — response envelopes (`timestamp`), resource fields (`created_at`, `updated_at`, `verified_at`, `answered_at`, `ended_at`, `expires_at`, `terminated_at`, `estimated_completion`), conversation history, and webhook payloads — is an **ISO-8601 UTC string** (e.g. `2026-12-07T18:30:00.000Z`). Unix epoch numbers are no longer used.
+
 ## API Best Practices
 
 ### Avoid "spamming" the API

@@ -6,6 +6,23 @@ iconType: "solid"
 rss: true
 ---
 
+<Update label="December 7, 2026" tags={["API", "Performance", "Breaking"]}>
+**API v3** — Contiguity's core API now runs on PlanetScale Postgres. Same routes and auth — rebuilt underneath for speed and reliability.
+
+### Faster
+- **Conversation history** — Thread reads are substantially faster.
+- **Inbound email** — Domain resolution is near-instant on every delivery.
+- **Number leasing** — Atomic lease + inventory updates; no more racey double-leases.
+- **Attachments** — Serving and outbound size checks are quicker.
+- **Sender failover** — Healthier line selection and better thread affinity on leased numbers.
+
+### Breaking
+- **Timestamps are ISO-8601 UTC strings** — API responses and webhooks now return values like `"2026-12-07T18:30:00.000Z"` instead of Unix epoch numbers. Applies to envelopes (`timestamp`), resource fields (`created_at`, `updated_at`, `expires_at`, …), conversation history, and webhook payloads. [Introduction](/api-reference/introduction) · [Webhook Events](/api-reference/webhook/events)
+
+### New
+- `GET /identity/lookup/ip/{ip}` — IP geo / ASN / EU lookup.
+</Update>
+
 <Update label="October 1, 2026" tags={["API"]}>
 **Call forwarding** — Forward inbound calls on a leased number to a number you own. Enable, disable, and inspect status (`active` vs `queued`). [Enable](/api-reference/product/leases/call-forwarding-enable) · [Get](/api-reference/product/leases/call-forwarding)
 </Update>

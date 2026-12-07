@@ -1,1177 +1,1621 @@
 {
-    "openapi": "3.0.0",
-    "servers": [
-        {
-            "url": "https://api.contiguity.com/entitlements"
-        }
-    ],
-    "info": {
-        "version": "v2026.11.23",
-        "title": "Entitlements API"
-    },
-    "components": {
-        "securitySchemes": {
-            "bearerAuth": {
-                "type": "http",
-                "scheme": "bearer"
-            }
-        },
-        "schemas": {},
-        "parameters": {}
-    },
-    "paths": {
-        "/": {
-            "get": {
-                "description": "List all entitlements and their status for your account",
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "List all entitlements and their status for your account",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "req_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "response"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "entitlements": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "name": {
-                                                                "type": "string",
-                                                                "description": "Entitlement name (e.g. fast_track)"
-                                                            },
-                                                            "description": {
-                                                                "type": "string"
-                                                            },
-                                                            "status": {
-                                                                "type": "string",
-                                                                "enum": [
-                                                                    "granted",
-                                                                    "available",
-                                                                    "ineligible"
-                                                                ]
-                                                            },
-                                                            "entitlement_id": {
-                                                                "type": "string",
-                                                                "description": "Granted ID when status is granted"
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "name",
-                                                            "description",
-                                                            "status"
-                                                        ]
-                                                    }
-                                                }
-                                            },
-                                            "required": [
-                                                "entitlements"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Bad Request"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 400
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Unauthorized"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 401
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Forbidden"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 403
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Internal Server Error"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 500
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/{name}": {
-            "post": {
-                "description": "Apply for an entitlement",
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "parameters": [
-                    {
-                        "schema": {
-                            "type": "string",
-                            "description": "Entitlement name (e.g. fast_track, lease, identity)"
-                        },
-                        "required": true,
-                        "description": "Entitlement name (e.g. fast_track, lease, identity)",
-                        "name": "name",
-                        "in": "path"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Apply for an entitlement",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "req_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "response"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "granted": {
-                                                    "type": "boolean",
-                                                    "description": "Whether the entitlement was granted"
-                                                },
-                                                "entitlement_id": {
-                                                    "type": "string",
-                                                    "description": "Granted entitlement record ID"
-                                                }
-                                            },
-                                            "required": [
-                                                "granted"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Bad Request"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 400
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Unauthorized"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 401
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Forbidden"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 403
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Internal Server Error"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 500
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            "get": {
-                "description": "View a specific entitlement's status",
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "parameters": [
-                    {
-                        "schema": {
-                            "type": "string",
-                            "description": "Entitlement name (e.g. fast_track, lease)"
-                        },
-                        "required": true,
-                        "description": "Entitlement name (e.g. fast_track, lease)",
-                        "name": "name",
-                        "in": "path"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "View a specific entitlement's status",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "req_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "response"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "name": {
-                                                    "type": "string"
-                                                },
-                                                "description": {
-                                                    "type": "string"
-                                                },
-                                                "status": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                        "granted",
-                                                        "available",
-                                                        "ineligible",
-                                                        "rejected"
-                                                    ]
-                                                },
-                                                "entitlement_id": {
-                                                    "type": "string",
-                                                    "description": "Granted record ID when status is granted"
-                                                },
-                                                "granted_at": {
-                                                    "type": "string",
-                                                    "description": "ISO 8601 Zulu timestamp when granted"
-                                                }
-                                            },
-                                            "required": [
-                                                "name",
-                                                "description",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Bad Request"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 400
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Unauthorized"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 401
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Forbidden"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 403
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Internal Server Error"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 500
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            "delete": {
-                "description": "Revoke an entitlement from your account",
-                "security": [
-                    {
-                        "bearerAuth": []
-                    }
-                ],
-                "parameters": [
-                    {
-                        "schema": {
-                            "type": "string",
-                            "description": "Entitlement name to revoke (e.g. fast_track, lease)"
-                        },
-                        "required": true,
-                        "description": "Entitlement name to revoke (e.g. fast_track, lease)",
-                        "name": "name",
-                        "in": "path"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Revoke an entitlement from your account",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "req_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "response"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "revoked": {
-                                                    "type": "boolean",
-                                                    "description": "Whether the entitlement was revoked"
-                                                }
-                                            },
-                                            "required": [
-                                                "revoked"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Bad Request"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 400
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Unauthorized",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Unauthorized"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 401
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Forbidden",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Forbidden"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 403
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "type": "string",
-                                            "example": "err_xxxxxxxxxxxxxxxx"
-                                        },
-                                        "timestamp": {
-                                            "type": "number",
-                                            "example": 1795423150596
-                                        },
-                                        "api_version": {
-                                            "type": "string",
-                                            "example": "v2026.11.23"
-                                        },
-                                        "object": {
-                                            "type": "string",
-                                            "example": "error"
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "error": {
-                                                    "type": "string",
-                                                    "example": "Internal Server Error"
-                                                },
-                                                "status": {
-                                                    "type": "number",
-                                                    "example": 500
-                                                }
-                                            },
-                                            "required": [
-                                                "error",
-                                                "status"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id",
-                                        "timestamp",
-                                        "api_version",
-                                        "object",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "https://api.contiguity.com/entitlements"
     }
+  ],
+  "info": {
+    "title": "Entitlements API",
+    "version": "2026-12-05"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {},
+    "parameters": {}
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "description": "List all entitlements and their status for your account",
+        "tags": [
+          "Entitlements"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List all entitlements and their status for your account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "response"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "entitlements": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "granted",
+                                  "available",
+                                  "ineligible"
+                                ]
+                              },
+                              "entitlement_id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "description",
+                              "status"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "entitlements"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Bad Request"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 400
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Unauthorized"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 401
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Insufficient prepaid credits"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 402
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Forbidden"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 403
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Rate limit exceeded"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 429
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Internal Server Error"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 500
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{name}": {
+      "get": {
+        "description": "View a specific entitlement's status",
+        "tags": [
+          "Entitlements"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "name",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "View a specific entitlement's status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "response"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "granted",
+                            "available",
+                            "ineligible",
+                            "rejected"
+                          ]
+                        },
+                        "entitlement_id": {
+                          "type": "string"
+                        },
+                        "granted_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "description",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Bad Request"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 400
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Unauthorized"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 401
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Insufficient prepaid credits"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 402
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Forbidden"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 403
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Rate limit exceeded"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 429
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Internal Server Error"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 500
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Apply for an entitlement",
+        "tags": [
+          "Entitlements"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "name",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Apply for an entitlement",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "response"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "granted": {
+                          "type": "boolean"
+                        },
+                        "entitlement_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "granted"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Bad Request"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 400
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Unauthorized"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 401
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Insufficient prepaid credits"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 402
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Forbidden"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 403
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Rate limit exceeded"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 429
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Internal Server Error"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 500
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Revoke an entitlement from your account",
+        "tags": [
+          "Entitlements"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "name",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revoke an entitlement from your account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "response"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "revoked": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "revoked"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Bad Request"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 400
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Unauthorized"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 401
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Insufficient prepaid credits"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 402
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Forbidden"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 403
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Rate limit exceeded"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 429
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "req_xxxxxxxxxxxxxxxx"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-12-05T07:00:00.000Z"
+                    },
+                    "api_version": {
+                      "type": "string",
+                      "example": "v2026.12.5"
+                    },
+                    "object": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "string",
+                          "example": "Internal Server Error"
+                        },
+                        "status": {
+                          "type": "number",
+                          "example": 500
+                        }
+                      },
+                      "required": [
+                        "error",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "timestamp",
+                    "api_version",
+                    "object",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
