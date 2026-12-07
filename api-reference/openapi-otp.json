@@ -20,7 +20,7 @@
     "parameters": {}
   },
   "paths": {
-    "/new": {
+    "/send": {
       "post": {
         "description": "Generate a localized 4-8 digit OTP code and send it via SMS",
         "summary": "Send a new OTP verification code",
