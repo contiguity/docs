@@ -20,7 +20,9 @@ rss: true
 - **Timestamps are ISO-8601 UTC strings** — API responses and webhooks now return values like `"2026-12-07T18:30:00.000Z"` instead of Unix epoch numbers. Applies to envelopes (`timestamp`), resource fields (`created_at`, `updated_at`, `expires_at`, …), conversation history, and webhook payloads. [Introduction](/api-reference/introduction) · [Webhook Events](/api-reference/webhook/events)
 
 ### New
+- **OTP attempt limits** — Set `attempts` to `3`, `5`, or `"unlimited"` (default `3`) on `POST /otp/new` to automatically invalidate codes after failed guesses and return `attempts_remaining` on `/otp/verify`.
 - `GET /identity/lookup/ip/{ip}` — IP geo / ASN / EU lookup.
+- **JavaScript SDK v2.0** (`contiguity@2.0.0`) — Zero runtime dependencies, full API v3 support (ISO-8601 timestamps, `Bearer` auth, `identity.ip`, `lease.forwarding`), and simplified client internals. [JavaScript SDK](/sdk/js/overview)
 </Update>
 
 <Update label="October 1, 2026" tags={["API"]}>

@@ -53,6 +53,31 @@
                     "type": "string",
                     "nullable": true,
                     "example": "Contiguity"
+                  },
+                  "attempts": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "enum": [
+                          3
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          5
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "unlimited"
+                        ]
+                      }
+                    ],
+                    "default": 3,
+                    "description": "Maximum verification attempts allowed before the OTP is invalidated (3, 5, or 'unlimited'). Defaults to 3.",
+                    "example": 3
                   }
                 },
                 "required": [
@@ -498,6 +523,12 @@
                       "properties": {
                         "verified": {
                           "type": "boolean"
+                        },
+                        "attempts_remaining": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Remaining verification attempts before the OTP is invalidated (present on failed attempts when attempt limiting is enabled).",
+                          "example": 2
                         }
                       },
                       "required": [
